@@ -47,7 +47,7 @@ inside `bash -c`).
 | Deleting outside the session folder: `rm`, find's delete actions, `rsync --delete`, `shred`, `unlink` | `rm -f ~/notes.txt` |
 | `DROP TABLE`/`DATABASE` through a SQL client; SQL `TRUNCATE` | `psql -c "DROP TABLE users"` |
 | Force-push (`-f`, `+ref`, `--force-with-lease`); remote branch delete | `git push -f origin feature` |
-| `reset --hard`, `checkout -f`/`-- paths`, `restore`, `clean -f` when there is work to lose; `stash drop`, `worktree remove --force` | `git clean -fdx` |
+| `reset --hard`, `checkout -f`/`-- paths`, `restore`, `clean -f`, `git rm -f` when there is work to lose; `stash drop`, `worktree remove --force` | `git clean -fdx` |
 | History rewrites (`filter-branch`, BFG, `reflog expire --expire=now`) | |
 | Database resets (`prisma migrate reset`, `dropdb`, `FLUSHALL`, `DELETE FROM` with no `WHERE`) | |
 | Cloud deletes (`terraform destroy`, `aws`/`gcloud`/`az` delete; not dry runs) | |

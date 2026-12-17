@@ -1358,6 +1358,12 @@ _careful_git_lose() {
         _careful_pend clean git_clean ${cargs[@]+"${cargs[@]}"}
       fi ;;
     worktree) if [ "$force" -eq 1 ]; then _LOSE_NOW="${_LOSE_NOW:-git_worktree_force}"; fi ;;
+    rm)
+      # -f skips git's up-to-date check, so the removed files' uncommitted edits go too; --cached keeps the files.
+      if [ "$force" -eq 1 ] && [ "$dry" -eq 0 ]; then
+        for c in ${cargs[@]+"${cargs[@]}"}; do [ "$c" = --cached ] && return 0; done
+        _careful_pend tracked git_rm_force ${pre[@]+"${pre[@]}"} ${post[@]+"${post[@]}"}
+      fi ;;
   esac
   return 0
 }
@@ -1407,7 +1413,7 @@ _careful_git() {
   done
   case "$sub" in
     push) _careful_push ;;
-    reset|checkout|switch|restore|clean|stash|worktree) [ "$_CD_SEEN" -eq 0 ] || dir=""; _careful_git_lose ;;
+    reset|checkout|switch|restore|clean|stash|worktree|rm) [ "$_CD_SEEN" -eq 0 ] || dir=""; _careful_git_lose ;;
     filter-branch|filter-repo|reflog|gc) _careful_git_hist ;;
   esac
   return 0
@@ -1523,6 +1529,7 @@ _careful_git_warn() {
     git_discard_paths) WARN="Destructive: discards uncommitted changes in the working tree (checkout -- paths, checkout -f, switch -f or restore)." ;;
     git_clean) WARN="Destructive: git clean -f permanently deletes untracked files, which git cannot bring back." ;;
     git_stash_drop) WARN="Destructive: git stash drop/clear deletes stashed work." ;;
+    git_rm_force) WARN="Destructive: git rm -f deletes the files together with their uncommitted changes." ;;
     git_worktree_force) WARN="Destructive: git worktree remove --force deletes a worktree and its uncommitted changes." ;;
   esac
   return 0
